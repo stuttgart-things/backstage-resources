@@ -34,8 +34,9 @@ spec:
 # Zitadel users (LabDA, LabUL). Sign-in resolves them by their Zitadel
 # username; the groups come from their Zitadel project roles, not from here.
 # memberOf stays empty: an entry here would add to the roles -- [guests] would
-# turn a user with only unlock roles into a developer. The entities exist so that what
-# they own (orders, requested services) does not point at a missing user.
+# turn a user with only unlock roles into a developer. The entities exist so
+# that what they own (orders, requested services) does not point at a missing
+# user.
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
