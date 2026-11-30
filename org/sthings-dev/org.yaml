@@ -105,6 +105,8 @@ spec:
 # /settings, links to something instead of "Entities not found".
 #   backstage-beta-<track> -> group:default/beta-<track>
 #   backstage-team-<team>  -> group:default/<team>
+#   order-<what>           -> group:default/order-<what>  (unlock roles: they
+#     unlock templates, they never own orders)
 # (stuttgart-things/stuttgart-things#4276)
 apiVersion: backstage.io/v1alpha1
 kind: Group
@@ -138,4 +140,28 @@ metadata:
     from the Zitadel role backstage-beta-services.
 spec:
   type: beta-track
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: order-vm
+  description: >-
+    Unlock role: may order, resize and delete a VM on machinery (templates
+    annotated backstage.stuttgart-things.com/order-role: order-vm). Not an
+    owner of orders. Members come from the Zitadel role order-vm.
+spec:
+  type: order-role
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: order-service-repo
+  description: >-
+    Unlock role: may request a service repository (templates annotated
+    backstage.stuttgart-things.com/order-role: order-service-repo). Not an
+    owner of orders. Members come from the Zitadel role order-service-repo.
+spec:
+  type: order-role
   children: []
