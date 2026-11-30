@@ -34,8 +34,9 @@ spec:
 # Zitadel users (LabDA, LabUL). Sign-in resolves them by their Zitadel
 # username; the groups come from their Zitadel project roles, not from here.
 # memberOf stays empty: an entry here would add to the roles -- [guests] would
-# turn a beta-only tester into a developer. The entities exist so that what
-# they own (orders, requested services) does not point at a missing user.
+# turn a user with only unlock roles into a developer. The entities exist so
+# that what they own (orders, requested services) does not point at a missing
+# user.
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
@@ -103,22 +104,11 @@ spec:
 # the role decides who is a member, not this file -- so no members here. The
 # entities exist so that an order owned by the group, or a user's group on
 # /settings, links to something instead of "Entities not found".
-#   backstage-beta-<track> -> group:default/beta-<track>
 #   backstage-team-<team>  -> group:default/<team>
 #   order-<what>           -> group:default/order-<what>  (unlock roles: they
 #     unlock templates, they never own orders)
-# (stuttgart-things/stuttgart-things#4276)
-apiVersion: backstage.io/v1alpha1
-kind: Group
-metadata:
-  name: beta-vm-machinery
-  description: >-
-    Beta testers of the vm-machinery track -- order, resize and delete a VM on
-    machinery. Members come from the Zitadel role backstage-beta-vm-machinery.
-spec:
-  type: beta-track
-  children: []
----
+# The beta tracks (backstage-beta-<track>) are retired; the unlock roles
+# replaced them.
 apiVersion: backstage.io/v1alpha1
 kind: Group
 metadata:
@@ -128,18 +118,6 @@ metadata:
     backstage-team-hill-valley.
 spec:
   type: team
-  children: []
----
-apiVersion: backstage.io/v1alpha1
-kind: Group
-metadata:
-  name: beta-services
-  description: >-
-    Beta testers of the services track -- request a Go or homerun2 service
-    repository (request-go-service, request-homerun2-service). Members come
-    from the Zitadel role backstage-beta-services.
-spec:
-  type: beta-track
   children: []
 ---
 apiVersion: backstage.io/v1alpha1
