@@ -1,6 +1,9 @@
-# Catalog of the sthings-dev instances (LabUL, LabDA): the shared index plus
-# what only these labs run (#92). No Harvester entries: Harvester VMs, images
-# and the harvester repo belong to services/sthings-harvester.
+# What both lab portals (LabUL, LabDA) share: the common index plus what only
+# the labs run (#92). No Harvester entries: Harvester VMs, images and the
+# harvester repo belong to services/sthings-harvester. The labs load it through
+# their own index (services/sthings-labul, services/sthings-labda), selected by
+# BACKSTAGE_CATALOG_INDEX; an instance without that variable loads this file
+# directly (default: the org, sthings-dev).
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Location

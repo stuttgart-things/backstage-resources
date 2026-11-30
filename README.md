@@ -60,7 +60,9 @@ share is in `services/common` (#92):
 | Index | Loaded by | Contents |
 |-------|-----------|----------|
 | `services/common/catalog-index.yaml` | every instance (via its own index) | shared services, templates (`create-xrs-pr`, `golang-service`, `homerun2-service`, `flux-bootstrap`), the machinery System |
-| `services/sthings-dev/catalog-index.yaml` | LabUL, LabDA | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
+| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
+| `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`) |
+| `services/sthings-labda/catalog-index.yaml` | LabDA (`BACKSTAGE_CATALOG_INDEX: sthings-labda`) | sthings-dev + the monorepo templates only LabDA runs (`stuttgart-things/backstage/templates/catalog-info-labda.yaml`) |
 | `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-vm`, `harvester-packer-*`, `create-argocd-cluster`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
 
 Rules:
@@ -70,8 +72,11 @@ Rules:
   (also in CI) checks that.
 - Location names in `common` start with `common-`. Do not move a Location
   under the same name into another file: the catalog reports that as a conflict.
-- The entry URLs of the instances (`services/<instance>/catalog-index.yaml`)
-  stay the same, so the instance configs need no change.
+- The instance picks its index with `BACKSTAGE_CATALOG_INDEX` (flux
+  `apps/backstage`, default: `BACKSTAGE_CATALOG_ORG`); the users stay in
+  `org/<org>`. Harvester and the labs are strictly separate; LabUL and LabDA
+  see each other's clusters, services and VMs read-only, only their
+  templates differ.
 
 #### Services
 
