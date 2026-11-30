@@ -7,6 +7,11 @@ includes:
     taskfile: https://raw.githubusercontent.com/stuttgart-things/tasks/refs/heads/main/git/linting.yaml
 
 tasks:
+  check-catalog-index:
+    desc: Every template in exactly one catalog index, no duplicate Location names (#92)
+    cmds:
+      - ./scripts/check-catalog-index.sh
+
   do:
     desc: Select a task to run
     cmds:
