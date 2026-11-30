@@ -1,0 +1,28 @@
+# Catalog of the LabUL portal: what both labs share (services/sthings-dev,
+# which brings in services/common) plus the templates only LabUL can run
+# (#92). Selected by BACKSTAGE_CATALOG_INDEX: sthings-labul (flux
+# apps/backstage); the users stay in org/sthings-dev.
+#
+# LabDA's clusters, services and VMs stay visible read-only (they come from
+# the stuttgart-things monorepo catalog and the VM providers); only ordering
+# is per lab. Its templates belong in services/sthings-labda.
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: sthings-labs
+  description: Shared catalog of the LabUL and LabDA portals
+spec:
+  type: url
+  targets:
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/services/sthings-dev/catalog-index.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: labul-templates
+  description: Software templates of the stuttgart-things monorepo that only LabUL can run
+spec:
+  type: url
+  targets:
+    - https://github.com/stuttgart-things/stuttgart-things/blob/main/backstage/templates/catalog-info-labul.yaml

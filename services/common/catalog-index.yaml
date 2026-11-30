@@ -1,0 +1,68 @@
+# Shared catalog of all portal instances (#92). Each instance index
+# (services/<instance>/catalog-index.yaml) registers this file as its
+# `common` Location and adds only what belongs to that instance.
+#
+# Rules:
+# - Location names here start with `common-`. A Location name must be unique
+#   within an instance, and moving a Location under the same name into
+#   another file makes the catalog report a conflict.
+# - Instance-specific entries never go here: Harvester VMs and images belong
+#   to sthings-harvester, Proxmox/vSphere and the stuttgart-things Terraform
+#   to sthings-dev.
+# - Every template under templates/ is listed in exactly one index
+#   (scripts/check-catalog-index.sh).
+# - Both instances only allow Component, Location, System, API, Resource and
+#   Template here: AiResource (claude-plugins) stays in sthings-dev until the
+#   Harvester instance allows it in catalog.rules.
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: common-services
+  description: stuttgart-things services shown in every instance
+spec:
+  type: url
+  targets:
+    - https://github.com/stuttgart-things/claim-machinery-api/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/sthings-backstage/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/blueprints/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/tasks/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-core-catcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-demo-pitcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-git-pitcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-k8s-pitcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-led-catcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-light-catcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun2-omni-pitcher/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/homerun-library/blob/main/catalog-info.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: common-templates
+  description: Software templates offered in every instance
+spec:
+  type: url
+  targets:
+    # Claim Machinery: replaced by the generic order template of
+    # sthings-backstage#291 and removed with sthings-backstage#292.
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/create-xrs-pr/template.yaml
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/golang-service/template.yaml
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/homerun2-service/template.yaml
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/flux-bootstrap/template.yaml
+    # Argo CD cluster registration (clusterbook): Harvester, LabUL and LabDA.
+    # Lives in the stuttgart-things monorepo, listed only here.
+    - https://github.com/stuttgart-things/stuttgart-things/blob/main/backstage/templates/create-argocd-cluster/template.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: common-machinery
+  description: The machinery system -- Crossplane packages and the Flux profile of the machinery clusters (stuttgart-things#3138)
+spec:
+  type: url
+  # kcl is added by sthings-dev only (its index, Location machinery).
+  targets:
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/services/common/systems/machinery.yaml
+    - https://github.com/stuttgart-things/crossplane-configurations/blob/main/catalog-info.yaml
+    - https://github.com/stuttgart-things/flux/blob/main/catalog-info.yaml

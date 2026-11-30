@@ -53,7 +53,30 @@ Defines the organizational structure for Backstage catalog.
 
 ### Service Catalog (`services/`)
 
-Contains catalog location references that register external services.
+Contains catalog location references that register external services and
+templates. Each portal instance loads only its own index; what all instances
+share is in `services/common` (#92):
+
+| Index | Loaded by | Contents |
+|-------|-----------|----------|
+| `services/common/catalog-index.yaml` | every instance (via its own index) | shared services, templates (`create-xrs-pr`, `golang-service`, `homerun2-service`, `flux-bootstrap`, `create-argocd-cluster` from the monorepo), the machinery System |
+| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
+| `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`) |
+| `services/sthings-labda/catalog-index.yaml` | LabDA (`BACKSTAGE_CATALOG_INDEX: sthings-labda`) | sthings-dev + the monorepo templates only LabDA runs (`stuttgart-things/backstage/templates/catalog-info-labda.yaml`) |
+| `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-vm`, `harvester-packer-*`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
+
+Rules:
+
+- A template goes into exactly one index: `common` if every instance offers it,
+  otherwise the index of the instance that can run it. `task check-catalog-index`
+  (also in CI) checks that.
+- Location names in `common` start with `common-`. Do not move a Location
+  under the same name into another file: the catalog reports that as a conflict.
+- The instance picks its index with `BACKSTAGE_CATALOG_INDEX` (flux
+  `apps/backstage`, default: `BACKSTAGE_CATALOG_ORG`); the users stay in
+  `org/<org>`. Harvester and the labs are strictly separate; LabUL and LabDA
+  see each other's clusters, services and VMs read-only, only their
+  templates differ.
 
 #### Services
 
@@ -62,14 +85,7 @@ Contains catalog location references that register external services.
 | claim-machinery-api | [GitHub](https://github.com/stuttgart-things/claim-machinery-api) | Crossplane claim rendering API |
 | sthings-backstage | [GitHub](https://github.com/stuttgart-things/sthings-backstage) | Backstage application |
 | blueprints | [GitHub](https://github.com/stuttgart-things/blueprints) | Infrastructure blueprints |
-| machinery (System) | [crossplane-configurations](https://github.com/stuttgart-things/crossplane-configurations), [flux](https://github.com/stuttgart-things/flux), [kcl](https://github.com/stuttgart-things/kcl) | Crossplane packages, KCL modules and the Flux profile of the machinery clusters, with TechDocs |
-
-#### Template Locations
-
-| Location | Description |
-|----------|-------------|
-| claim-machinery-templates | Claim Machinery software templates |
-| terraform-dagger-templates | Terraform and Dagger software templates |
+| machinery (System) | [crossplane-configurations](https://github.com/stuttgart-things/crossplane-configurations), [flux](https://github.com/stuttgart-things/flux), [kcl](https://github.com/stuttgart-things/kcl) (sthings-dev only) | Crossplane packages, KCL modules and the Flux profile of the machinery clusters, with TechDocs |
 
 </details>
 

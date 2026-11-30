@@ -1,0 +1,26 @@
+---
+name: Check catalog indexes
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - services/**
+      - templates/**
+      - scripts/check-catalog-index.sh
+  pull_request:
+    paths:
+      - services/**
+      - templates/**
+      - scripts/check-catalog-index.sh
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every template in exactly one index, no duplicate Location names
+        run: scripts/check-catalog-index.sh
