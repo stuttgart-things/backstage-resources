@@ -38,17 +38,6 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: Location
 metadata:
-  name: create-argocd-cluster-templates
-  description: ArgoCD cluster registration templates (clusterbook)
-spec:
-  type: url
-  # Open question in #92: wanted here, or a leftover that belongs to sthings-dev?
-  targets:
-    - https://github.com/stuttgart-things/stuttgart-things/blob/main/backstage/templates/create-argocd-cluster/template.yaml
----
-apiVersion: backstage.io/v1alpha1
-kind: Location
-metadata:
   name: sthings-backstage-offerings
   description: Curated offerings for the /offerings page of the Harvester instance (sthings-backstage docs/offerings.md)
 spec:
