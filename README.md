@@ -60,8 +60,8 @@ share is in `services/common` (#92):
 | Index | Loaded by | Contents |
 |-------|-----------|----------|
 | `services/common/catalog-index.yaml` | every instance (via its own index) | shared services, templates (`create-xrs-pr`, `golang-service`, `homerun2-service`, `flux-bootstrap`, `create-argocd-cluster` from the monorepo), the machinery System |
-| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, `order-from-catalog`, kcl, offerings, Claude Code plugins |
-| `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`) |
+| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
+| `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`), `order-from-catalog` |
 | `services/sthings-labda/catalog-index.yaml` | LabDA (`BACKSTAGE_CATALOG_INDEX: sthings-labda`) | sthings-dev + the monorepo templates only LabDA runs (`stuttgart-things/backstage/templates/catalog-info-labda.yaml`) |
 | `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-vm`, `harvester-packer-*`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
 
@@ -100,7 +100,7 @@ Rules:
 |----------|------|-------|-------------|
 | **claim-to-pull-request** | `crossplane`, `kubernetes`, `infrastructure`, `gitops`, `claims` | platform-team | Create Crossplane resource claims via GitHub Pull Requests |
 | **golang-service** | `golang`, `service`, `recommended` | platform-team | Scaffold new Go services with GitHub repository and CI/CD |
-| **order-from-catalog** | `machinery`, `order`, `self-service` | platform-team | Order from the machinery order service's catalog in the user's own name (developers; lab portals only) |
+| **order-from-catalog** | `machinery`, `order`, `self-service` | platform-team | Order from the machinery order service's catalog in the user's own name (developers; registered per lab index once that lab has ordering configured) |
 
 #### claim-to-pull-request
 
