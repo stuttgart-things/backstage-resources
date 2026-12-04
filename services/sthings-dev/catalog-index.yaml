@@ -25,6 +25,19 @@ spec:
   targets:
     - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/render-terraform-call/template.yaml
 ---
+# Generic order form of the machinery order service (sthings-backstage#291).
+# Here and not in common: only the lab portals run an order service; the
+# Harvester instance has none configured.
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: order-from-catalog
+  description: Order from the machinery order service's catalog (sthings-backstage#291)
+spec:
+  type: url
+  targets:
+    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/order-from-catalog/template.yaml
+---
 apiVersion: backstage.io/v1alpha1
 kind: Location
 metadata:
