@@ -11,12 +11,13 @@ metadata:
   annotations:
     # Opens this template to every developer (sthings-backstage permission
     # policy: without it only platform-team, and holders of the order-role
-    # named on a template, see it). What a user may
-    # actually order is decided by the order service from the user's roles:
-    # the template list, the parameters and the clusters are already reduced
-    # per caller. An order-role annotation takes a single role, so it cannot
-    # unlock a generic template for every role.
+    # named on a template, see it) and, with order-role "*", to every holder
+    # of any order role, including users without a developer group. What a
+    # user may actually order is decided by the order service from the
+    # user's roles: the template list, the parameters and the clusters are
+    # already reduced per caller.
     backstage.stuttgart-things.com/audience: developers
+    backstage.stuttgart-things.com/order-role: "*"
   tags:
     - machinery
     - order
