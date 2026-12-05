@@ -26,19 +26,3 @@ spec:
   type: url
   targets:
     - https://github.com/stuttgart-things/stuttgart-things/blob/main/backstage/templates/catalog-info-labul.yaml
----
-# Generic order form of the machinery order service (sthings-backstage#291).
-# Registered per lab index once that lab's portal has ordering configured
-# (an sthings-backstage image with the MachineryOrder* fields, >= the
-# parameter-field release, and machineryOrder.* set); a portal without them
-# would show a broken form. Moves to services/sthings-dev once every lab
-# runs such an image with machineryOrder configured.
-apiVersion: backstage.io/v1alpha1
-kind: Location
-metadata:
-  name: order-from-catalog
-  description: Order from the machinery order service's catalog (sthings-backstage#291)
-spec:
-  type: url
-  targets:
-    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/order-from-catalog/template.yaml
