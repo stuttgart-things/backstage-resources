@@ -59,19 +59,3 @@ spec:
   type: url
   targets:
     - https://github.com/stuttgart-things/claude-plugins/blob/main/catalog-info.yaml
----
-# Generic order form of the machinery order service (sthings-backstage#291).
-# Shared by both lab portals: each runs an sthings-backstage image with the
-# MachineryOrder* fields (>= the parameter-field release) and has
-# machineryOrder.* configured; a portal without them would show a broken form.
-# Named differently from the per-lab Location it replaces, so the catalog does
-# not report a name conflict while the old one is still registered.
-apiVersion: backstage.io/v1alpha1
-kind: Location
-metadata:
-  name: machinery-order-templates
-  description: Order from the machinery order service's catalog (sthings-backstage#291)
-spec:
-  type: url
-  targets:
-    - https://github.com/stuttgart-things/backstage-resources/blob/main/templates/order-from-catalog/template.yaml
