@@ -16,6 +16,7 @@ ${{ values.fullName }} — ${{ values.description }}
 - **Library**: `homerun-library` for shared types and helpers
 {%- endif %}
 - **Build**: ko (`.ko.yaml`), no Dockerfile
+- **Deploy**: KCL manifests (`kcl/`), released as a kustomize OCI base
 - **CI**: Dagger modules (`dagger/main.go`), Taskfile
 - **Infra**: GitHub Actions, semantic-release, renovate
 
@@ -40,6 +41,12 @@ ${{ values.fullName }} — ${{ values.description }}
 - No Dockerfile — use ko for image builds
 - Config via environment variables, loaded once at startup
 - Tests: `go test ./...` — unit tests must not require Redis
+- KCL (`kcl/`) is the source of truth for the Kubernetes manifests, not hand-written YAML.
+  A new env var goes into `internal/config` (or `main.go`), `kcl/schema.k`, `kcl/labels.k`
+  and `kcl/configmap.k` (or a Secret in `kcl/secret.k`)
+- `tests/kcl-deploy-profile.yaml` is the profile the Release workflow renders and pushes
+  (`config.image` is replaced with the released version)
+- Lint: `.golangci.yaml` (golangci-lint v2, run by `task lint`); `.pre-commit-config.yaml` for local hooks
 
 ## Testing
 
@@ -48,4 +55,5 @@ go test ./...
 task build-test-binary
 task lint
 task build-scan-image-ko
+task render-manifests-quick
 ```

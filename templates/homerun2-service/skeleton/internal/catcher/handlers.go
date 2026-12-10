@@ -1,4 +1,4 @@
-{%- if values.serviceType == "catcher" %}
+{%- if values.serviceType == "catcher" -%}
 package catcher
 
 import (
@@ -38,6 +38,6 @@ func severityToLevel(severity string) slog.Level {
 		return slog.LevelInfo
 	}
 }
-{%- else %}
+{%- else -%}
 package catcher
 {%- endif %}

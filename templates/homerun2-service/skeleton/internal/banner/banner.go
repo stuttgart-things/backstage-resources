@@ -23,6 +23,9 @@ const glitchChars = "░▒▓█▄▀▐▌╠╣╬═║╗╝╚╔"
 
 const fieldWidth = 70
 
+// animationFrames is the number of ticks the banner animates before it quits.
+const animationFrames = 40
+
 var (
 {%- if values.serviceType == "pitcher" %}
 	primaryColor = lipgloss.NewStyle().
@@ -110,7 +113,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 			return m, tickCmd()
 		}
-		if m.frame >= 40 {
+		if m.frame >= animationFrames {
 			m.done = true
 			return m, tea.Quit
 		}

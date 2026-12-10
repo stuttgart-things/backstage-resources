@@ -1,30 +1,42 @@
 package main
 
 import (
+{%- if values.serviceType == "pitcher" %}
+	"context"
+{%- endif %}
 	"log/slog"
+{%- if values.serviceType == "pitcher" %}
+	"net/http"
+{%- endif %}
 	"os"
 	"os/signal"
 	"runtime"
 	"syscall"
 {%- if values.serviceType == "pitcher" %}
-	"context"
-	"net/http"
 	"time"
 {%- endif %}
 
 	"${{ values.goModule }}/internal/banner"
+{%- if values.serviceType == "catcher" %}
+	"${{ values.goModule }}/internal/catcher"
+{%- endif %}
 	"${{ values.goModule }}/internal/config"
 {%- if values.serviceType == "pitcher" %}
 	"${{ values.goModule }}/internal/handlers"
 	"${{ values.goModule }}/internal/middleware"
 	"${{ values.goModule }}/internal/pitcher"
 {%- endif %}
-{%- if values.serviceType == "catcher" %}
-	"${{ values.goModule }}/internal/catcher"
-{%- endif %}
 
 	homerun "github.com/stuttgart-things/homerun-library/v4"
 )
+
+{%- if values.serviceType == "pitcher" %}
+
+const (
+	redisHealthTimeout = 5 * time.Second
+	shutdownTimeout    = 15 * time.Second
+)
+{%- endif %}
 
 var (
 	version = "dev"
@@ -42,8 +54,8 @@ func main() {
 		"date", date,
 		"go", runtime.Version(),
 	)
+{%- if values.serviceType == "pitcher" %}
 
-{% if values.serviceType == "pitcher" %}
 	port := homerun.GetEnv("PORT", "8080")
 	mode := homerun.GetEnv("PITCHER_MODE", "redis")
 
@@ -56,7 +68,7 @@ func main() {
 	default:
 		redisConfig := config.LoadRedisConfig()
 		rp := &pitcher.RedisPitcher{Config: redisConfig}
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(context.Background(), redisHealthTimeout)
 		if err := rp.HealthCheck(ctx); err != nil {
 			slog.Error("redis health check failed", "error", err)
 			cancel()
@@ -91,15 +103,17 @@ func main() {
 	<-quit
 
 	slog.Info("shutting down server")
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-	defer cancel()
-	if err := srv.Shutdown(ctx); err != nil {
+	ctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	err := srv.Shutdown(ctx)
+	cancel()
+	if err != nil {
 		slog.Error("server forced to shutdown", "error", err)
 		os.Exit(1)
 	}
 	slog.Info("server exited gracefully")
-{% endif %}
-{% if values.serviceType == "catcher" %}
+{%- endif %}
+{%- if values.serviceType == "catcher" %}
+
 	redisConfig := config.LoadRedisConfig()
 	consumerGroup := homerun.GetEnv("CONSUMER_GROUP", "${{ values.consumerGroup }}")
 	consumerName := homerun.GetEnv("CONSUMER_NAME", "")
@@ -135,5 +149,5 @@ func main() {
 	slog.Info("catcher running, waiting for messages...")
 	c.Run()
 	slog.Info("catcher exited gracefully")
-{% endif %}
+{%- endif %}
 }

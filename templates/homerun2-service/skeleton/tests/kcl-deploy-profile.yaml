@@ -1,0 +1,24 @@
+---
+# Rendered by `task render-manifests-quick` and by the Release workflow, which
+# pushes the result as the kustomize base
+# ghcr.io/${{ values.orgName }}/${{ values.fullName }}-kustomize and replaces
+# config.image with the released version (kustomize-image-key).
+config.image: ghcr.io/${{ values.orgName }}/${{ values.fullName }}:main
+config.namespace: homerun2
+config.redisAddr: redis-stack.homerun2.svc.cluster.local
+config.redisPort: "6379"
+config.redisStream: ${{ values.redisStream }}
+config.redisPassword: changeme # pragma: allowlist secret
+{%- if values.serviceType == "pitcher" %}
+config.authToken: changeme # pragma: allowlist secret
+# HTTPRoute lives in the same kustomize apply as the Service so they land
+# together. Consumers without a Gateway API drop it with a kustomize delete
+# patch, others patch parentRef and hostname per environment.
+config.httpRouteEnabled: true
+config.httpRouteParentRefName: homerun2-dev-gateway
+config.httpRouteParentRefNamespace: default
+config.httpRouteHostname: ${{ values.fullName }}.example.com
+{%- endif %}
+{%- if values.serviceType == "catcher" %}
+config.consumerGroup: ${{ values.consumerGroup }}
+{%- endif %}

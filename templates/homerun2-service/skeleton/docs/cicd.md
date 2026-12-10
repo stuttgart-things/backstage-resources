@@ -23,4 +23,6 @@ task lint                  # Run Go linter
 task build-test-binary     # Build + test with Redis via Dagger
 task build-scan-image-ko   # Build, push, scan container image
 task build-output-binary   # Build Go binary
+task render-manifests-quick  # Render kcl/ with tests/kcl-deploy-profile.yaml
+task push-kustomize-base   # Render and push the kustomize base (OCI) by hand
 ```

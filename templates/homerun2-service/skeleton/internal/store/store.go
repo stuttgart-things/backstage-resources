@@ -1,4 +1,4 @@
-{%- if values.serviceType == "catcher" %}
+{%- if values.serviceType == "catcher" -%}
 package store
 
 import (
@@ -173,6 +173,6 @@ func (s *MessageStore) sorted(by SortField, dir SortDirection) []models.CaughtMe
 	}
 	return cp
 }
-{%- else %}
+{%- else -%}
 package store
 {%- endif %}

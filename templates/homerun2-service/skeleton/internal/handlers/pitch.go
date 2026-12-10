@@ -1,4 +1,4 @@
-{%- if values.serviceType == "pitcher" %}
+{%- if values.serviceType == "pitcher" -%}
 package handlers
 
 import (
@@ -81,6 +81,6 @@ func respondWithJSON(w http.ResponseWriter, code int, payload any) {
 		slog.Error("error encoding response", "error", err)
 	}
 }
-{%- else %}
+{%- else -%}
 package handlers
 {%- endif %}

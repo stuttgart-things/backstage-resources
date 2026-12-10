@@ -16,5 +16,13 @@ jobs:
     with:
       runs-on: ubuntu-latest
       stage-image: true
-      push-kustomize: false
+      # Renders kcl/ with the deploy profile and pushes it as a kustomize
+      # base (OCI). kustomize-image-key substitutes the released version
+      # into config.image, so the base pins a real tag, not the profile's
+      # :main placeholder.
+      push-kustomize: true
+      kcl-source-dir: kcl
+      kcl-profile-file: tests/kcl-deploy-profile.yaml
+      kustomize-oci-repo: ghcr.io/${{ values.orgName }}/${{ values.fullName }}-kustomize
+      kustomize-image-key: config.image
     secrets: inherit # pragma: allowlist secret
