@@ -1,0 +1,35 @@
+"""
+Service for ${{ values.fullName }}
+"""
+{%- if values.serviceType == "pitcher" %}
+
+import labels
+
+config = labels.config
+
+service = {
+    apiVersion: "v1"
+    kind: "Service"
+    metadata: {
+        name: config.name
+        namespace: config.namespace
+        labels: labels.commonLabels
+    }
+    spec: {
+        type: config.serviceType
+        ports: [
+            {
+                name: "http"
+                port: config.servicePort
+                targetPort: "http"
+                protocol: "TCP"
+            }
+        ]
+        selector: labels.selectorLabels
+    }
+}
+{%- else %}
+
+# A catcher serves no HTTP port, so there is no Service.
+service = None
+{%- endif %}

@@ -59,8 +59,11 @@ func clientIP(r *http.Request) string {
 	return r.RemoteAddr
 }
 
+// requestIDBytes is the number of random bytes in a request ID (hex-encoded).
+const requestIDBytes = 8
+
 func generateRequestID() string {
-	b := make([]byte, 8)
+	b := make([]byte, requestIDBytes)
 	_, _ = rand.Read(b)
 	return hex.EncodeToString(b)
 }

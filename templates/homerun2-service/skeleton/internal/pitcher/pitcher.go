@@ -38,8 +38,8 @@ func (p *RedisPitcher) HealthCheck(ctx context.Context) error {
 	return nil
 }
 
-func (p *RedisPitcher) Pitch(msg homerun.Message) (string, string, error) {
-	objectID, streamID, err := homerun.EnqueueMessageInRedisStreams(msg, p.Config)
+func (p *RedisPitcher) Pitch(msg homerun.Message) (objectID, streamID string, err error) {
+	objectID, streamID, err = homerun.EnqueueMessageInRedisStreams(msg, p.Config)
 	if err != nil {
 		return "", "", fmt.Errorf("failed to enqueue message to Redis stream: %w", err)
 	}
@@ -52,18 +52,21 @@ type FilePitcher struct {
 	mu   sync.Mutex
 }
 
-func (p *FilePitcher) Pitch(msg homerun.Message) (string, string, error) {
+// pitchFileMode is the permission of a newly created pitch file.
+const pitchFileMode = 0o644
+
+func (p *FilePitcher) Pitch(msg homerun.Message) (objectID, streamID string, err error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 
-	f, err := os.OpenFile(p.Path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	f, err := os.OpenFile(p.Path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, pitchFileMode)
 	if err != nil {
 		return "", "", fmt.Errorf("failed to open pitch file: %w", err)
 	}
 	defer func() { _ = f.Close() }()
 
-	objectID := fmt.Sprintf("file-%d", time.Now().UnixNano())
-	streamID := "file"
+	objectID = fmt.Sprintf("file-%d", time.Now().UnixNano())
+	streamID = "file"
 
 	entry := map[string]any{
 		"objectID":  objectID,

@@ -63,6 +63,19 @@ docker run \
 
 </details>
 
+<details>
+<summary><b>Kubernetes (KCL / kustomize OCI base)</b></summary>
+
+The manifests are generated with KCL from `kcl/`; `tests/kcl-deploy-profile.yaml` is the profile the release renders and pushes as the kustomize base `ghcr.io/${{ values.orgName }}/${{ values.fullName }}-kustomize:<version>`.
+
+```bash
+task render-manifests-quick
+```
+
+See [docs/deployment.md](docs/deployment.md) for the profile parameters.
+
+</details>
+
 ## Development
 
 <details>

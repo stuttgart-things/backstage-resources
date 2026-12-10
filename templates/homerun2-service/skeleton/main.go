@@ -26,6 +26,14 @@ import (
 	homerun "github.com/stuttgart-things/homerun-library/v4"
 )
 
+{%- if values.serviceType == "pitcher" %}
+
+const (
+	redisHealthTimeout = 5 * time.Second
+	shutdownTimeout    = 15 * time.Second
+)
+{%- endif %}
+
 var (
 	version = "dev"
 	commit  = "unknown"
@@ -56,7 +64,7 @@ func main() {
 	default:
 		redisConfig := config.LoadRedisConfig()
 		rp := &pitcher.RedisPitcher{Config: redisConfig}
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(context.Background(), redisHealthTimeout)
 		if err := rp.HealthCheck(ctx); err != nil {
 			slog.Error("redis health check failed", "error", err)
 			cancel()
@@ -91,15 +99,16 @@ func main() {
 	<-quit
 
 	slog.Info("shutting down server")
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-	defer cancel()
-	if err := srv.Shutdown(ctx); err != nil {
+	ctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	err := srv.Shutdown(ctx)
+	cancel()
+	if err != nil {
 		slog.Error("server forced to shutdown", "error", err)
 		os.Exit(1)
 	}
 	slog.Info("server exited gracefully")
-{% endif %}
-{% if values.serviceType == "catcher" %}
+{%- endif %}
+{%- if values.serviceType == "catcher" %}
 	redisConfig := config.LoadRedisConfig()
 	consumerGroup := homerun.GetEnv("CONSUMER_GROUP", "${{ values.consumerGroup }}")
 	consumerName := homerun.GetEnv("CONSUMER_NAME", "")
@@ -135,5 +144,5 @@ func main() {
 	slog.Info("catcher running, waiting for messages...")
 	c.Run()
 	slog.Info("catcher exited gracefully")
-{% endif %}
+{%- endif %}
 }
