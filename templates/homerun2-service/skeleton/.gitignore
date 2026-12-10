@@ -1,0 +1,16 @@
+# Binaries
+${{ values.fullName }}
+*.exe
+*.test
+*.out
+dist/
+
+# Local runs
+pitched.log
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

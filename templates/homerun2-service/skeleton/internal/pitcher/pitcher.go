@@ -1,4 +1,4 @@
-{%- if values.serviceType == "pitcher" %}
+{%- if values.serviceType == "pitcher" -%}
 package pitcher
 
 import (
@@ -87,6 +87,6 @@ func (p *FilePitcher) Pitch(msg homerun.Message) (objectID, streamID string, err
 	slog.Debug("message pitched to file", "objectID", objectID, "path", p.Path)
 	return objectID, streamID, nil
 }
-{%- else %}
+{%- else -%}
 package pitcher
 {%- endif %}

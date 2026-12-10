@@ -40,7 +40,7 @@ func (m *Dagger) Build(
 	// +default=""
 	ldflags string,
 	// +optional
-	// +default="1.26.6"
+	// +default="1.26.11"
 	goVersion string,
 	// +optional
 	// +default="linux"
@@ -94,7 +94,7 @@ func (m *Dagger) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
-	// +default="1.26.6"
+	// +default="1.26.11"
 	goVersion string,
 	// +optional
 	// +default="linux"
@@ -196,7 +196,7 @@ exit 0
 		WithEnvVariable("AUTH_TOKEN", "test-token-12345").
 		WithExec([]string{"sh", "-c", testCmd}, dagger.ContainerWithExecOpts{})
 {%- endif %}
-{% if values.serviceType == "catcher" %}
+{%- if values.serviceType == "catcher" %}
 	testCmd := fmt.Sprintf(`
 exec > /app/test-output.log 2>&1
 set -e
@@ -251,7 +251,8 @@ exit 0
 	testLog := result.File("/app/test-output.log")
 	return testLog, nil
 }
-{% if values.serviceType == "pitcher" %}
+{%- if values.serviceType == "pitcher" %}
+
 // SmokeTest sends test messages to a deployed pitcher instance sequentially
 // with a delay between each, verifies HTTP responses, and returns a test report.
 func (m *Dagger) SmokeTest(

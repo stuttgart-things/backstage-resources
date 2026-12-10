@@ -1,26 +1,30 @@
 package main
 
 import (
+{%- if values.serviceType == "pitcher" %}
+	"context"
+{%- endif %}
 	"log/slog"
+{%- if values.serviceType == "pitcher" %}
+	"net/http"
+{%- endif %}
 	"os"
 	"os/signal"
 	"runtime"
 	"syscall"
 {%- if values.serviceType == "pitcher" %}
-	"context"
-	"net/http"
 	"time"
 {%- endif %}
 
 	"${{ values.goModule }}/internal/banner"
+{%- if values.serviceType == "catcher" %}
+	"${{ values.goModule }}/internal/catcher"
+{%- endif %}
 	"${{ values.goModule }}/internal/config"
 {%- if values.serviceType == "pitcher" %}
 	"${{ values.goModule }}/internal/handlers"
 	"${{ values.goModule }}/internal/middleware"
 	"${{ values.goModule }}/internal/pitcher"
-{%- endif %}
-{%- if values.serviceType == "catcher" %}
-	"${{ values.goModule }}/internal/catcher"
 {%- endif %}
 
 	homerun "github.com/stuttgart-things/homerun-library/v4"
@@ -50,8 +54,8 @@ func main() {
 		"date", date,
 		"go", runtime.Version(),
 	)
+{%- if values.serviceType == "pitcher" %}
 
-{% if values.serviceType == "pitcher" %}
 	port := homerun.GetEnv("PORT", "8080")
 	mode := homerun.GetEnv("PITCHER_MODE", "redis")
 
@@ -109,6 +113,7 @@ func main() {
 	slog.Info("server exited gracefully")
 {%- endif %}
 {%- if values.serviceType == "catcher" %}
+
 	redisConfig := config.LoadRedisConfig()
 	consumerGroup := homerun.GetEnv("CONSUMER_GROUP", "${{ values.consumerGroup }}")
 	consumerName := homerun.GetEnv("CONSUMER_NAME", "")

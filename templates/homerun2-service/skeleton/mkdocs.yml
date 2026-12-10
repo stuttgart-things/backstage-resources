@@ -2,12 +2,7 @@ site_name: ${{ values.fullName }}
 site_description: ${{ values.description | dump }}
 nav:
   - Home: index.md
-{%- if values.serviceType == "pitcher" %}
-  - API Usage: api-usage.md
-{%- endif %}
-{%- if values.serviceType == "catcher" %}
   - Configuration: configuration.md
-{%- endif %}
   - Deployment: deployment.md
   - CI/CD: cicd.md
 plugins:

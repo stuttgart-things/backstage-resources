@@ -95,8 +95,8 @@ tasks:
     vars:
       PORT: '{% raw %}{{ .PORT | default "8080" }}{% endraw %}'
     env:
-      DEMO_MODE: web
-      PITCH_TARGET: file
+      PITCHER_MODE: file
+      PITCHER_FILE: pitched.log
       AUTH_TOKEN: local-dev-token
       PORT: "{% raw %}{{ .PORT }}{% endraw %}"
       LOG_FORMAT: text
@@ -106,11 +106,11 @@ tasks:
 {%- if values.serviceType == "catcher" %}
 
   run-local:
-    desc: Run catcher locally with file backend (no Redis needed)
+    desc: Run catcher locally against Redis (start it with task run-redis-as-service)
     env:
-      CATCHER_MODE: log
-      CATCHER_BACKEND: file
-      CATCHER_FILE_PATH: tests/test-messages.json
+      REDIS_ADDR: localhost
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: mypass # pragma: allowlist secret
       LOG_FORMAT: text
     cmds:
       - go run .

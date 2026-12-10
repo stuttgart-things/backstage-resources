@@ -1,4 +1,4 @@
-{%- if values.serviceType == "catcher" %}
+{%- if values.serviceType == "catcher" -%}
 package catcher
 
 import (
@@ -144,6 +144,6 @@ func (c *RedisCatcher) resolveMessage(messageID string) (*homerun.Message, error
 
 	return &msg, nil
 }
-{%- else %}
+{%- else -%}
 package catcher
 {%- endif %}

@@ -1,4 +1,4 @@
-{%- if values.serviceType == "pitcher" %}
+{%- if values.serviceType == "pitcher" -%}
 package middleware
 
 import (
@@ -67,6 +67,6 @@ func generateRequestID() string {
 	_, _ = rand.Read(b)
 	return hex.EncodeToString(b)
 }
-{%- else %}
+{%- else -%}
 package middleware
 {%- endif %}

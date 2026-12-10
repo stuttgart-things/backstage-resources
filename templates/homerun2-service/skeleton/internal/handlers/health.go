@@ -1,4 +1,4 @@
-{%- if values.serviceType == "pitcher" %}
+{%- if values.serviceType == "pitcher" -%}
 package handlers
 
 import (
@@ -34,6 +34,6 @@ func NewHealthHandler(info BuildInfo) http.HandlerFunc {
 		}
 	}
 }
-{%- else %}
+{%- else -%}
 package handlers
 {%- endif %}
