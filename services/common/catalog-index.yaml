@@ -73,11 +73,18 @@ spec:
 # image with the MachineryOrder* fields and have machineryOrder.* configured;
 # a portal without them would show a broken form. Moved here from
 # sthings-dev when the Harvester portal got ordering.
+#
+# The move kept the Location's name. Where it was already registered
+# (through sthings-dev), the catalog refused the new parent as a conflict,
+# then deleted the old entity as an orphan, and never re-emitted it: a
+# parent is reprocessed only when its output changes. The form was gone
+# there until this description changed. To move an entity between parents,
+# change what the new parent emits (or rename it), not only where it sits.
 apiVersion: backstage.io/v1alpha1
 kind: Location
 metadata:
   name: machinery-order-templates
-  description: Order from the machinery order service's catalog (sthings-backstage#291)
+  description: Order from the machinery order service's catalog, on every portal instance (sthings-backstage#291)
 spec:
   type: url
   targets:
