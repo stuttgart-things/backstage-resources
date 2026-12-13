@@ -59,8 +59,8 @@ share is in `services/common` (#92):
 
 | Index | Loaded by | Contents |
 |-------|-----------|----------|
-| `services/common/catalog-index.yaml` | every instance (via its own index) | shared services, templates (`create-xrs-pr`, `golang-service`, `homerun2-service`, `flux-bootstrap`, `create-argocd-cluster` from the monorepo), the machinery System |
-| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, `order-from-catalog`, kcl, offerings, Claude Code plugins |
+| `services/common/catalog-index.yaml` | every instance (via its own index) | shared services, templates (`order-from-catalog`, `golang-service`, `homerun2-service`, `flux-bootstrap`, `create-argocd-cluster` from the monorepo), the machinery System |
+| `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
 | `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`) |
 | `services/sthings-labda/catalog-index.yaml` | LabDA (`BACKSTAGE_CATALOG_INDEX: sthings-labda`) | sthings-dev + the monorepo templates only LabDA runs (`stuttgart-things/backstage/templates/catalog-info-labda.yaml`) |
 | `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-vm`, `harvester-packer-*`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
@@ -98,20 +98,8 @@ Rules:
 
 | Template | Tags | Owner | Description |
 |----------|------|-------|-------------|
-| **claim-to-pull-request** | `crossplane`, `kubernetes`, `infrastructure`, `gitops`, `claims` | platform-team | Create Crossplane resource claims via GitHub Pull Requests |
 | **golang-service** | `golang`, `service`, `recommended` | platform-team | Scaffold new Go services with GitHub repository and CI/CD |
-| **order-from-catalog** | `machinery`, `order`, `self-service` | platform-team | Order from the machinery order service's catalog in the user's own name (developers; registered in the shared lab index, every lab portal has ordering configured) |
-
-#### claim-to-pull-request
-
-Creates a GitHub Pull Request with a rendered Crossplane claim manifest.
-
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `claimTemplate` | Yes | Claim Machinery template to render |
-| `claimName` | Yes | Name for the claim resource |
-| `repoUrl` | Yes | Target GitHub repository |
-| `targetPath` | Yes | Path where manifest will be stored |
+| **order-from-catalog** | `machinery`, `order`, `self-service` | platform-team | Order from the machinery order service's catalog in the user's own name (developers; registered in the common index, every portal instance has ordering configured). Replaces the removed claim-machinery templates (`create-xrs-pr`, sthings-backstage#292) |
 
 #### golang-service
 
