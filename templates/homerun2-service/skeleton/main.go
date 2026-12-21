@@ -118,7 +118,7 @@ func main() {
 	consumerGroup := homerun.GetEnv("CONSUMER_GROUP", "${{ values.consumerGroup }}")
 	consumerName := homerun.GetEnv("CONSUMER_NAME", "")
 
-	c, err := catcher.NewRedisCatcher(redisConfig, consumerGroup, consumerName, catcher.LogHandler())
+	c, err := catcher.NewRedisCatcher(redisConfig, consumerGroup, consumerName, catcher.Options{}, catcher.LogHandler())
 	if err != nil {
 		slog.Error("failed to create catcher", "error", err)
 		os.Exit(1)

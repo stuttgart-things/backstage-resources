@@ -2,6 +2,7 @@
 package catcher
 
 import (
+	"context"
 	"log/slog"
 
 	"${{ values.goModule }}/internal/models"
@@ -9,10 +10,10 @@ import (
 
 // LogHandler returns a MessageHandler that logs messages with severity-aware levels.
 func LogHandler() MessageHandler {
-	return func(msg models.CaughtMessage) {
+	return func(_ context.Context, msg models.CaughtMessage) error {
 		level := severityToLevel(msg.Severity)
 
-		slog.Log(nil, level, "message caught",
+		slog.Log(context.Background(), level, "message caught",
 			"objectId", msg.ObjectID,
 			"streamId", msg.StreamID,
 			"title", msg.Title,
@@ -23,6 +24,7 @@ func LogHandler() MessageHandler {
 			"timestamp", msg.Timestamp,
 			"tags", msg.Tags,
 		)
+		return nil
 	}
 }
 
