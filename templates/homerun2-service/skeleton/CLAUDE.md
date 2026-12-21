@@ -33,7 +33,7 @@ ${{ values.fullName }} — ${{ values.description }}
 ### Commit messages
 
 - Use conventional commits: `fix:`, `feat:`, `test:`, `chore:`, `docs:`
-- End with `Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>` when Claude authored
+- End with the `Co-Authored-By:` line of the model that wrote it when Claude authored
 - Include `Closes #<issue-number>` to auto-close issues
 
 ## Code Conventions

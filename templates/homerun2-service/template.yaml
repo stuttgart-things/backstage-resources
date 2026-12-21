@@ -145,6 +145,28 @@ spec:
           repoName: ${{ (parameters.repoUrl | parseRepoUrl).repo }}
           requestedBy: ${{ parameters.requestedBy }}
 
+    # fetch:template renders every skeleton file; the other type's files
+    # come out as a bare package line (backstage-resources#99, pilot
+    # homerun2-backstage-catcher), so they are removed here.
+    - id: remove-pitcher-files
+      name: Remove pitcher-only files
+      if: ${{ parameters.serviceType == 'catcher' }}
+      action: fs:delete
+      input:
+        files:
+          - internal/handlers
+          - internal/middleware
+          - internal/pitcher
+
+    - id: remove-catcher-files
+      name: Remove catcher-only files
+      if: ${{ parameters.serviceType == 'pitcher' }}
+      action: fs:delete
+      input:
+        files:
+          - internal/catcher
+          - internal/store
+
     - id: publish
       name: Publish to GitHub
       action: publish:github
