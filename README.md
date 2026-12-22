@@ -63,7 +63,7 @@ share is in `services/common` (#92):
 | `services/sthings-dev/catalog-index.yaml` | both labs (through their own index) | common + `render-terraform-call`, kcl, offerings, Claude Code plugins |
 | `services/sthings-labul/catalog-index.yaml` | LabUL (`BACKSTAGE_CATALOG_INDEX: sthings-labul`) | sthings-dev + the monorepo templates only LabUL runs (`stuttgart-things/backstage/templates/catalog-info-labul.yaml`) |
 | `services/sthings-labda/catalog-index.yaml` | LabDA (`BACKSTAGE_CATALOG_INDEX: sthings-labda`) | sthings-dev + the monorepo templates only LabDA runs (`stuttgart-things/backstage/templates/catalog-info-labda.yaml`) |
-| `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-vm`, `harvester-packer-*`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
+| `services/sthings-harvester/catalog-index.yaml` | Harvester (platform.sthings.lab) | common + `harvester-packer-*`, Harvester offerings; the harvester repo comes from its own `.backstage` index |
 
 Rules:
 
