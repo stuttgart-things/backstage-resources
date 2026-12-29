@@ -26,3 +26,15 @@ spec:
   type: url
   targets:
     - https://github.com/stuttgart-things/stuttgart-things/blob/main/backstage/templates/catalog-info-labul.yaml
+---
+# Next to the shared offerings (Location sthings-backstage-offerings in
+# services/sthings-dev): what only LabUL offers, e.g. the Micro-VM.
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: sthings-backstage-offerings-labul
+  description: Offerings only LabUL has, for the /offerings page (sthings-backstage docs/offerings.md)
+spec:
+  type: url
+  targets:
+    - https://github.com/stuttgart-things/sthings-backstage/blob/main/catalog/offerings-labul.yaml
