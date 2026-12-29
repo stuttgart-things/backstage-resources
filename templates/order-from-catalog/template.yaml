@@ -105,7 +105,13 @@ spec:
   output:
     # Links without a URL are not shown: orderUrl needs machineryOrder.uiUrl,
     # pullRequestUrl appears once the pull request is open.
+    # approvalUrl (image >= v1.68.0):
+    # only when the user may approve the order themselves.
     links:
+      - title: Approve this order
+        url: ${{ steps.order.output.approvalUrl }}
+      - title: Order status
+        url: ${{ steps.order.output.orderPageUrl }}
       - title: Order
         url: ${{ steps.order.output.orderUrl }}
       - title: Pull request
@@ -116,3 +122,7 @@ spec:
           Order **${{ steps.order.output.orderId }}** is
           **${{ steps.order.output.phase }}**. If no pull request link is
           shown, the order service opens it shortly; see your orders.
+          {% if steps.order.output.approvalUrl %}
+          **It waits for approval, and you can approve it yourself:**
+          [review and approve](${{ steps.order.output.approvalUrl }}).
+          {% endif %}
