@@ -131,6 +131,9 @@ spec:
       action: fetch:template
       input:
         url: ./skeleton
+        # 28,000 generated lines, without any value of the template.
+        copyWithoutTemplating:
+          - .dagger/ci/internal/dagger/core/core.gen.go
         values:
           serviceName: ${{ parameters.serviceName }}
           serviceType: ${{ parameters.serviceType }}

@@ -18,6 +18,8 @@ Releases are fully automated via [semantic-release](https://semantic-release.git
 
 ## Taskfile Commands
 
+They need Dagger 1.0 or later.
+
 ```bash
 task lint                  # Run Go linter
 task build-test-binary     # Build + test with Redis via Dagger

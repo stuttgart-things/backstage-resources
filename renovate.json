@@ -3,6 +3,9 @@
   "extends": [
     "config:recommended"
   ],
+  "ignorePaths": [
+    "templates/homerun2-service/skeleton/.dagger/**"
+  ],
   "customManagers": [
     {
       "customType": "regex",
