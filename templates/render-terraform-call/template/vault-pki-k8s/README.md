@@ -43,8 +43,8 @@ The `terraform.tfvars.json` file is gitignored and contains AppRole definitions,
 ### Encrypt (before committing to git)
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/sops@v0.82.1 encrypt \
-  --age-key env:SOPS_AGE_RECIPIENTS \
+dagger call -m github.com/stuttgart-things/dagger/sops@v1.1.0 encrypt \
+  --age-key env://SOPS_AGE_RECIPIENTS \
   --plaintext-file terraform.tfvars.json \
   --file-extension json \
   export --path=terraform.tfvars.sops.json
@@ -53,8 +53,8 @@ dagger call -m github.com/stuttgart-things/dagger/sops@v0.82.1 encrypt \
 ### Decrypt (before terraform apply)
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/sops@v0.82.1 decrypt \
-  --age-key env:SOPS_AGE_KEY \
+dagger call -m github.com/stuttgart-things/dagger/sops@v1.1.0 decrypt \
+  --age-key env://SOPS_AGE_KEY \
   --encrypted-file terraform.tfvars.sops.json \
   export --path=terraform.tfvars.json
 ```
@@ -64,8 +64,8 @@ dagger call -m github.com/stuttgart-things/dagger/sops@v0.82.1 decrypt \
 
 ```bash
 # VIA DAGGER
-dagger call -m github.com/stuttgart-things/blueprints/configuration@v1.79.0 terraform-apply \
-  --sops-age-key env:SOPS_AGE_KEY \
+dagger call -m github.com/stuttgart-things/blueprints/vm@v4.0.0 execute-terraform \
+  --sops-age-key env://SOPS_AGE_KEY \
   --encrypted-files "terraform.tfvars.sops.json" \
   --terraform-dir=<path-to-vault-ca> \
   --kube-config file://${{ values.kubeconfigPath }} \

@@ -17,7 +17,8 @@ ${{ values.fullName }} — ${{ values.description }}
 {%- endif %}
 - **Build**: ko (`.ko.yaml`), no Dockerfile
 - **Deploy**: KCL manifests (`kcl/`), released as a kustomize OCI base
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger module (`.dagger/ci/main.go`, needs Dagger 1.0 or later), Taskfile.
+  After a change of its functions run `dagger generate -y` and commit the result
 - **Infra**: GitHub Actions, semantic-release, renovate
 
 ## Git Workflow
